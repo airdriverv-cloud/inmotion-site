@@ -53,7 +53,21 @@
   .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px;letter-spacing:-.02em}
   .brand .mk{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--orange));position:relative}
   .brand .mk::after{content:"";position:absolute;inset:8px 7px;border-left:3px solid #06121A;border-bottom:3px solid #06121A;transform:skewX(-14deg)}
-  .nav{display:flex;gap:22px;font-size:15px;color:#C5D2E4}
+  .nav{display:flex;gap:20px;font-size:14.5px;color:#C5D2E4;align-items:center}
+  /* выпадающие меню */
+  .nav .has-sub{position:relative}
+  .nav .has-sub > a{display:inline-flex;align-items:center;gap:6px}
+  .nav .has-sub > a svg{opacity:.65;transition:transform .18s ease}
+  .nav .has-sub:hover > a svg,.nav .has-sub:focus-within > a svg{transform:rotate(180deg)}
+  .nav .sub{position:absolute;top:calc(100% + 14px);left:-16px;min-width:286px;background:#0E1725;
+    border:1px solid var(--line-2);border-radius:16px;padding:8px;display:none;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,.95);z-index:80}
+  .nav .sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .nav .has-sub:hover .sub,.nav .has-sub:focus-within .sub{display:block}
+  .nav .sub a{display:block;padding:10px 12px;border-radius:10px;font-size:14.5px;color:#D6E1F0;white-space:normal}
+  .nav .sub a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav .sub a.active{background:rgba(55,225,234,.10);color:var(--cyan)}
+  .nav .sub a.active::after{display:none}
   .nav a:hover{color:#fff}
   .top .right{margin-left:auto;display:flex;align-items:center;gap:16px}
   .top .tel{font-weight:800;font-size:15.5px;white-space:nowrap}
@@ -374,10 +388,15 @@
   @media (max-width:900px){
     .burger{display:flex}
     .nav{display:none;position:absolute;left:12px;right:12px;top:64px;background:var(--bg-2);border:1px solid var(--line-2);
-      border-radius:18px;padding:14px;flex-direction:column;gap:4px;box-shadow:0 30px 60px -20px #000}
+      border-radius:18px;padding:14px;flex-direction:column;align-items:stretch;gap:4px;box-shadow:0 30px 60px -20px #000}
     .nav.open{display:flex}
     .nav a{padding:10px 12px;border-radius:10px;font-size:16px}
     .nav a:hover{background:rgba(255,255,255,.06)}
+    .nav .has-sub > a svg{display:none}
+    .nav .sub{position:static;display:block;min-width:0;border:0;background:transparent;box-shadow:none;
+      padding:0 0 6px 12px;margin:0}
+    .nav .sub a{font-size:15px;color:var(--muted);padding:8px 12px}
+    .nav .sub a.active{background:transparent;color:var(--cyan)}
   }
 
   .legal{max-width:860px}
