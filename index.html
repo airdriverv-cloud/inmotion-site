@@ -61,50 +61,7 @@
             <a class="btn-lite" href="raspisanie.html">Смотреть расписание групп</a>
           </div>
 
-          <form class="bookcard" id="heroBook" novalidate>
-            <div class="bc-head">
-              <div>
-                <div class="bc-title">Бесплатный мастер-класс</div>
-                <div class="bc-sub">55 минут · инвентарь и защита включены · без обязательств</div>
-              </div>
-              <span class="bc-free">0 ₽</span>
-            </div>
-            <div class="bc-row">
-              <label class="bc-field">
-                <span>Ваше имя</span>
-                <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
-              </label>
-              <label class="bc-field">
-                <span>Телефон</span>
-                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
-              </label>
-            </div>
-            <div class="bc-row">
-              <label class="bc-field">
-                <span>Направление</span>
-                <select name="direction">
-                  <option>Ролики</option><option>Скейтборд</option><option>Самокат</option>
-                  <option>BMX</option><option>Беговел</option>
-                </select>
-              </label>
-              <label class="bc-field">
-                <span>Возраст ребёнка</span>
-                <select name="age">
-                  <option>2–3 года</option><option>4–5 лет</option><option>6–8 лет</option><option>9–12 лет</option><option>13+</option>
-                </select>
-              </label>
-            </div>
-            <label class="bc-agree">
-              <input type="checkbox" name="agree" required>
-              <span>Даю согласие на обработку персональных данных и принимаю <a href="privacy.html">политику</a></span>
-            </label>
-            <button class="btn bc-submit" type="submit">
-              Записаться на бесплатный мастер-класс
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </button>
-            <div class="bc-ok" hidden>Это демо-макет: данные никуда не отправлены. На реальном сайте заявка уходит в «Мой Класс» и администратор перезванивает в течение 15 минут.</div>
-            <div class="bc-note">Администратор перезвонит, уточнит возраст и подтвердит время. Без навязывания абонемента. <a href="besplatnyj-master-klass.html" style="color:#2563eb;font-weight:600">Что будет на занятии →</a></div>
-          </form>
+          
 
           <div class="hero-facts">
             <div class="hf"><b class="c">5</b><span>направлений в одном парке</span></div>
@@ -125,6 +82,35 @@
         </div>
       </div>
 
+      <form class="bookcard" id="heroBook" novalidate>
+        <div class="bc-head">
+          <div>
+            <div class="bc-title">Бесплатный мастер-класс</div>
+            <div class="bc-sub">55 минут · инвентарь и защита включены · без обязательств</div>
+          </div>
+          <span class="bc-free">0 ₽</span>
+        </div>
+        <div class="bc-grid">
+          <label class="bc-field"><span>Ваше имя</span>
+            <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+          <label class="bc-field"><span>Телефон</span>
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required></label>
+          <label class="bc-field"><span>Направление</span>
+            <select name="direction"><option>Ролики</option><option>Скейтборд</option><option>Самокат</option><option>BMX</option><option>Беговел</option></select></label>
+          <label class="bc-field"><span>Возраст ребёнка</span>
+            <select name="age"><option>2–3 года</option><option>4–5 лет</option><option>6–8 лет</option><option>9–12 лет</option><option>13+</option></select></label>
+        </div>
+        <div class="bc-foot">
+          <label class="bc-agree"><input type="checkbox" name="agree" required>
+            <span>Даю согласие на обработку персональных данных и принимаю <a href="privacy.html">политику</a></span></label>
+          <button class="btn bc-submit" type="submit">
+            Записаться на бесплатный мастер-класс
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="bc-ok" hidden>Это демо-макет: данные никуда не отправлены. На реальном сайте заявка уходит в «Мой Класс» и администратор перезванивает в течение 15 минут.</div>
+        <div class="bc-note">Администратор перезвонит и подтвердит время. Без навязывания абонемента. <a href="besplatnyj-master-klass.html">Что будет на занятии →</a></div>
+      </form>
       <div class="gallery">
         <a class="gcard" href="media.html">
           <div class="gimg"><img src="img/g1.webp" alt="Дети на скейтах в крытом скейт-парке InMotion" width="640" height="640" loading="lazy" decoding="async"></div>

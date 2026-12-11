@@ -34,6 +34,12 @@ a{color:inherit}
 .mini{font-size:12.5px;color:#5C6B7A;border:1px solid #DCD5C9;border-radius:999px;padding:7px 12px;text-decoration:none;background:#fff}
 .mini:hover{border-color:#111A24;color:#111A24}
 @media(max-width:980px){.topbar nav{display:none}}
+@media(max-width:760px){
+  .topbar .act{margin-left:auto}
+  .topbar .act .pdf{display:none}
+  .topbar .act .mini{padding:7px 10px;font-size:12px}
+  .logo span{display:none}
+}
 
 /* hero */
 .hero{padding:58px 0 10px;position:relative;overflow:hidden}
@@ -45,17 +51,32 @@ a{color:inherit}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.4vw,66px);line-height:1.03;letter-spacing:-.02em;
   font-weight:400;margin:18px 0 20px;max-width:12.5em}
 h1 em{font-style:normal;color:#F04B12}
+.brk{display:none}
+@media(min-width:1000px){.brk{display:inline}}
 .lead{font-size:20px;line-height:1.55;color:#3B4A58;max-width:730px;margin:0}
 .lead b{color:#111A24}
 .factbar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:38px 0 0;border-top:1px solid #DCD5C9;border-bottom:1px solid #DCD5C9}
 .fact{padding:18px 22px 20px;border-left:1px solid #E3DED4}
 .fact:first-child{border-left:0;padding-left:0}
-.fact b{display:block;font:700 26px/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.fact b .u{font-size:16px;font-weight:600;color:#5C6B7A}
+.fact b{display:block;font:700 26px/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fact b .u{display:inline;margin:0;font-size:16px;font-weight:600;color:#5C6B7A}
 .fact span{display:block;margin-top:6px;font-size:13px;color:#5C6B7A;line-height:1.4}
 .fact b.a{color:#F04B12}
 .fact b.c{color:#0B7F84}
 @media(max-width:800px){.factbar{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid #E3DED4}}
+@media(max-width:560px){
+  h1{font-size:34px}
+  .lead{font-size:17px}
+  .factbar{grid-template-columns:1fr}
+  .fact{border-left:0;padding:14px 0}
+  .fact:nth-child(3){padding-left:0}
+  .fact:first-child{padding-top:0}
+  .tbl{min-width:460px;font-size:13.5px}
+  .tbl th,.tbl td{padding:10px 11px}
+  .short li{grid-template-columns:1fr;gap:4px}
+  .demo{padding:24px}
+  .cta{padding:24px}
+}
 
 /* toc */
 .toc{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0 0}
@@ -110,6 +131,8 @@ h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px}
 .shots figure{margin:0;background:#fff;border:1px solid #E3DED4;border-radius:16px;overflow:hidden}
 .shots figcaption{padding:11px 14px;font-size:13px;color:#5C6B7A;border-top:1px solid #EDE8DE}
 .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.shots .wide{grid-column:1/-1}
+.shots .wide img{aspect-ratio:16/7}
 @media(max-width:820px){.ba,.shots{grid-template-columns:1fr}}
 
 /* short box */
@@ -118,9 +141,10 @@ h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px}
 .short ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .short li{display:grid;grid-template-columns:86px 1fr;gap:14px;font-size:15.5px;color:#3B4A58;padding-top:12px;border-top:1px dashed #E3DED4}
 .short li:first-child{border-top:0;padding-top:0}
-.short li b{display:block;font:700 10.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#F04B12}
-.short li b.c{color:#0B7F84}
-.short li b.n{color:#8A7F70}
+.short li>b{display:block;font:700 10.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#F04B12}
+.short li>b.c{color:#0B7F84}
+.short li>b.n{color:#8A7F70}
+.short li b{color:#111A24}
 
 /* stages */
 .stages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
@@ -143,9 +167,10 @@ h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px}
 
 /* honesty */
 .honest{display:grid;gap:12px;margin:24px 0 0}
-.honest div{display:grid;grid-template-columns:26px 1fr;gap:10px;background:#fff;border:1px solid #E3DED4;border-radius:12px;padding:14px 16px;font-size:15px;color:#3B4A58}
-.honest span{color:#C0392B;font-weight:700}
-.honest b{color:#111A24}
+.honest>div{display:grid;grid-template-columns:26px 1fr;gap:10px;background:#fff;border:1px solid #E3DED4;border-radius:12px;padding:14px 16px;font-size:15px;color:#3B4A58}
+.honest>div>span{color:#C0392B;font-weight:700}
+.honest.ok>div>span{color:#0B7A4B}
+.honest>div b{color:#111A24}
 
 /* demo */
 .demo{background:#111A24;color:#E8EDF2;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;margin:28px 0 0}
@@ -179,12 +204,28 @@ footer .row{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 footer b{color:#4A5866}
 
 @media print{
-  .topbar,.toc,.btn,.mini{display:none!important}
-  body{background:#fff;font-size:11.5pt}
-  .sec{margin-top:24px;padding-top:24px;page-break-inside:avoid}
+  .topbar,.toc,.btn,.mini,.nodownload{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .hero{padding-top:0}
+  h1{font-size:33pt;line-height:1.05;margin:10px 0 14px}
+  .lead{font-size:11.5pt}
+  .factbar{margin-top:20px}
+  .fact{padding:10px 16px 12px}
+  .fact b{font-size:20pt}
+  .fact span{font-size:10pt}
+  .short{padding:18px 20px;margin-top:18px}
+  .short h3{font-size:16pt}
+  .short li{font-size:10.5pt;grid-template-columns:70px 1fr;gap:10px;padding-top:8px}
+  .short ul{gap:8px}
+  .sec{margin-top:18px;padding-top:18px;page-break-inside:auto}
+  .prob,.stage,.var,.short,.demo,.cta,.ba,.shots figure,.honest>div{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  .tw{overflow:visible}
+  .tbl{min-width:0}
   .demo{background:#fff;color:#111A24;border:1px solid #ccc}
   .demo h2,.demo .url{color:#111A24}
   .demo p{color:#444}
+  .demo li a{color:#111A24;border-color:#ccc}
   .hero::before{display:none}
   a{text-decoration:none}
 }
@@ -203,7 +244,7 @@ footer b{color:#4A5866}
     <a href="#demo">Демо</a>
   </nav>
   <div class="act">
-    <button class="mini" onclick="window.print()">Скачать PDF</button>
+    <a class="mini pdf" href="plan/plan-rosta-inmotion.pdf" download>Скачать PDF</a>
     <a class="mini" href="http://127.0.0.1:8779/" target="_blank" rel="noopener">Открыть демо ↗</a>
   </div>
 </div></header>
@@ -211,7 +252,7 @@ footer b{color:#4A5866}
 <main>
 <section class="hero"><div class="wrap">
   <span class="eyebrow"><i></i>План роста · inmotionspb.ru · 11 декабря 2026</span>
-  <h1>Ваш сайт приводит родителей. Дальше начинается <em>телефонный звонок</em>.</h1>
+  <h1>Ваш сайт приводит родителей.<br class="brk"> Дальше начинается <em>телефонный звонок</em>.</h1>
   <p class="lead">Мы собрали рабочий макет нового сайта InMotion и посчитали, что он меняет: для родителя, для администратора и для кассы.
   Ниже — <b>где сейчас теряются заявки</b>, <b>что уже готово</b>, <b>сколько это приносит</b> и <b>сколько стоит</b>. Без «уникального дизайна» и обещаний «вывести в топ».</p>
 
@@ -315,17 +356,18 @@ footer b{color:#4A5866}
       <tr><td>Расписание</td><td class="was">Заглушка «звоните»</td><td class="now">6 дней, группы, возраст, тренер, «2 места»</td></tr>
       <tr><td>Цены</td><td class="was">PNG-картинки, без Offer</td><td class="now">Карточки, калькулятор, разметка Offer</td></tr>
       <tr><td>Отзывы</td><td class="was">iframe, не индексируются</td><td class="now">Витрина, 5,0 и 245 отзывов, AggregateRating</td></tr>
-      <tr><td>Структура</td><td class="was">69 страниц-каталог</td><td class="now">70 страниц под спрос: 5 направлений, 10 посадочных, 29 тренеров, 6 статей</td></tr>
+      <tr><td>Структура</td><td class="was">69 страниц каталога</td><td class="now">70 страниц под спрос: 5 направлений, 10 посадочных, 29 тренеров, 6 статей</td></tr>
     </tbody>
   </table></div>
 
   <div class="shots">
-    <figure><img src="plan/schedule.webp" alt="Живое расписание на новом сайте: дни недели, группы, возраст, тренер и остаток мест" loading="lazy"><figcaption>Расписание: дни, группы, возраст, тренер и «2 места» вместо «уточняйте по телефону»</figcaption></figure>
-    <figure><img src="plan/prices.webp" alt="Цены карточками и калькулятор: 2 200 ₽ разовое, 10 000 ₽ за восемь занятий" loading="lazy"><figcaption>Цены и калькулятор «сколько это в месяц» — 2 200 ₽ разовое, 10 000 ₽ за 8 занятий</figcaption></figure>
+    <figure><img src="plan/schedule.webp" alt="Живое расписание на новом сайте: дни недели, группы, возраст, тренер и остаток мест"><figcaption>Расписание: дни, группы, возраст, тренер и «2 места» вместо «уточняйте по телефону»</figcaption></figure>
+    <figure><img src="plan/prices.webp" alt="Цены карточками и калькулятор: 2 200 ₽ разовое, 10 000 ₽ за восемь занятий"><figcaption>Цены и калькулятор «сколько это в месяц» — 2 200 ₽ разовое, 10 000 ₽ за 8 занятий</figcaption></figure>
+    <figure class="wide"><img src="plan/reviews.webp" alt="Страница отзывов на новом сайте: рейтинг 5,0 и 245 отзывов с Яндекс.Карт"><figcaption>Отзывы: 5,0 и 245 отзывов теперь на самом сайте, а не только в iframe карт</figcaption></figure>
   </div>
 
   <p class="sub" style="margin:30px 0 0">Что ещё появилось в макете</p>
-  <div class="honest">
+  <div class="honest ok">
     <div><span>✓</span><div><b>Запись из любого места:</b> направление → возраст → имя и телефон. В проекте сюда же подключается «Мой Класс» и оплата картой или СБП.</div></div>
     <div><span>✓</span><div><b>Личный кабинет родителя</b> — в проекте: остаток занятий, заморозка, чеки, несколько детей в одном кабинете.</div></div>
     <div><span>✓</span><div><b>29 карточек тренеров</b> с фотографиями, направлениями и расписанием — сильнее, чем у любого конкурента в городе.</div></div>
@@ -385,12 +427,12 @@ footer b{color:#4A5866}
     <tbody>
       <tr><td><b>Ногам дорогу</b><div class="sm">6 роллердромов, 15+ лет, 5 минут пешком</div></td><td class="sm">Пробное 900 ₽, группа 8 занятий — 8 900 ₽, лагерь, ДР, прокат, кафе</td><td class="sm">Он ближе и крупнее. Ваш ответ — <b>бесплатное пробное</b> и пять направлений в одном зале, но об этом узнают, только если дойти до формы.</td></tr>
       <tr><td><b>Street Sport</b><div class="sm">Два крытых парка 700 и 1 800 м²</div></td><td class="sm">Живое расписание с датами и тренерами, запись и <b>оплата онлайн</b></td><td class="sm">Это ровно тот разрыв, который видит родитель: у них место бронируется за минуту, у вас — после звонка.</td></tr>
-      <tr><td><b>Skate Town</b><div class="sm">Три зала, 10 000+ учеников</div></td><td class="sm">Методика из 7 уровней, 15 чемпионов, соревнования 6 раз в год</td><td class="sm">На вашем сайте нет ни уровней, ни достижений — хотя 29 тренеров и своя методика с 2014 года есть.</td></tr>
+      <tr><td><b>Skate Town</b><div class="sm">Три зала, 10 000+ учеников</div></td><td class="sm">Методика из 7 уровней, 15 чемпионов, соревнования 6 раз в год</td><td class="sm">На вашем сайте нет ни уровней, ни достижений — хотя 29 тренеров и школа с 2014 года есть.</td></tr>
     </tbody>
   </table></div>
 
   <p class="sub" style="margin:30px 0 12px">Ваши сильные стороны, которых сейчас не видно на сайте</p>
-  <div class="honest">
+  <div class="honest ok">
     <div><span>+</span><div><b>Пять направлений в одном зале</b> — ролики, скейт, самокат, BMX и беговел. У «Ногам дорогу» нет BMX и самоката, у Skate Town — самоката и беговела.</div></div>
     <div><span>+</span><div><b>Бесплатное первое занятие</b> против 900 ₽ и 2 000 ₽ у конкурентов — лучший вход в категории, спрятанный в тексте.</div></div>
     <div><span>+</span><div><b>5,0 при 245 отзывах</b> — лучший рейтинг в выборке. В макете он вынесен на первый экран и в разметку.</div></div>
@@ -405,10 +447,11 @@ footer b{color:#4A5866}
 
   <div class="stages">
     <div class="stage"><span class="when">Этап 1 · 6–8 недель</span><h3>Сайт, который продаёт</h3><p>Расписание, онлайн-запись, кабинет родителя, оплата картой и СБП, цены и скорость. Уже можно вести рекламу.</p><div class="out">≈170 часов · 306 тыс ₽ · окупаемость 3–4 месяца</div></div>
-    <div class="stage"><span class="when">Этап 2</span><h3>Прокат, мероприятия, лагерь</h3><p>Каталог инвентаря и ячеек, календарь занятости парка, конфигуратор дня рождения, путёвки в лагерь, уведомления.</p><div class="out">+60 часов · ≈108 тыс ₽</div></div>
-    <div class="stage"><span class="when">Этап 3</span><h3>Аналитика и поиск</h3><p>Выручка по направлениям и тренерам, отток по группам, LTV, загрузка парка по часам, SEO-посадочные под районы.</p><div class="out">+34 часа · ≈61 тыс ₽</div></div>
+    <div class="stage"><span class="when">Этап 2</span><h3>Прокат, мероприятия, лагерь</h3><p>Каталог инвентаря и ячеек, календарь занятости парка, конфигуратор дня рождения, путёвки в лагерь, уведомления.</p><div class="out">входит в 280 часов</div></div>
+    <div class="stage"><span class="when">Этап 3</span><h3>Аналитика и поиск</h3><p>Выручка по направлениям и тренерам, отток по группам, LTV, загрузка парка по часам, SEO-посадочные под районы.</p><div class="out">входит в 280 часов</div></div>
     <div class="stage"><span class="when">Этап 4</span><h3>Приложение и лояльность</h3><p>PWA-кабинет на телефоне, программа лояльности, «приведи друга», сертификаты и подарочные наборы.</p><div class="out">по отдельной смете</div></div>
   </div>
+  <p class="note" style="margin-top:14px">Этап 1 — это MVP: 170 часов и 306 тыс ₽. Этапы 2 и 3 входят в те же 280 часов и 504 тыс ₽ — по блокам они расписаны в таблице ниже.</p>
 
   <p class="sub" style="margin:34px 0 6px">Из чего складываются 280 часов</p>
   <div class="tw"><table class="tbl">
@@ -436,7 +479,8 @@ footer b{color:#4A5866}
     <div class="var"><span class="k">Своя платформа</span><div class="p">864 тыс ₽</div><div class="h">480 часов</div><p>Если решите уйти от «Мой Класс» и написать кабинет, оплату и расписание с нуля. Оправдано только после этапов 1–3.</p></div>
   </div>
 
-  <p class="note" style="margin-top:16px">Ставка 1 800 ₽/час — средняя для небольшой студии по РФ на 2026 год: дизайнер, fullstack, PM/QA на part-time и интегратор «Мой Класс»/1С. Для сравнения: 2 800 ₽/час — московское агентство, 1 200–1 500 ₽/час — фрилансер без сроков и гарантий.</p>
+  <p class="note" style="margin-top:16px">Первая версия сметы, которую мы считали «с нуля», была 740 часов и 2 072 тыс ₽. Пересчитали: у вас уже стоит «Мой Класс», и его штатные виджеты закрывают запись, кабинет и оплату — писать платформу заново не нужно. 280 часов — это около 2% годовой выручки школы.</p>
+  <p class="note" style="margin-top:10px">Ставка 1 800 ₽/час — средняя для небольшой студии по РФ на 2026 год: дизайнер, fullstack, PM/QA на part-time и интегратор «Мой Класс»/1С. Для сравнения: 2 800 ₽/час — московское агентство, 1 200–1 500 ₽/час — фрилансер без сроков и гарантий.</p>
 
   <div class="tw" style="margin-top:24px"><table class="tbl">
     <thead><tr><th>В смету не входит</th></tr></thead>
@@ -462,7 +506,7 @@ footer b{color:#4A5866}
 <section class="sec" id="demo"><div class="wrap">
   <div class="sechead"><span class="num">07</span></div>
   <h2>Посмотрите сами</h2>
-  <p class="sub">Макет собран целиком: не картинка, а 70 живых страниц. Откройте с телефона — это важнее, чем с ноутбука: 8 из 10 родителей придут именно оттуда.</p>
+  <p class="sub">Макет собран целиком: не картинка, а 70 живых страниц. Откройте с телефона — это важнее, чем с ноутбука: большинство родителей придут именно оттуда.</p>
 
   <div class="demo">
     <div>
@@ -480,7 +524,7 @@ footer b{color:#4A5866}
         <li><a href="karta-sajta.html">Все 70 страниц</a></li>
       </ul>
     </div>
-    <div><img src="plan/mobile.webp" alt="Мобильная версия нового сайта InMotion" loading="lazy"></div>
+    <div><img src="plan/mobile.webp" alt="Мобильная версия нового сайта InMotion"></div>
   </div>
 
   <div class="shot-note note" style="margin-top:14px">Демо-макет: формы показывают, как работает запись, но заявки не отправляются и оплата не подключена. Домен остаётся ваш — мы ничего не публикуем без вашего решения.</div>
@@ -503,6 +547,7 @@ footer b{color:#4A5866}
     <div><a href="https://t.me/inmotion_spb" target="_blank" rel="noopener">Telegram @inmotion_spb</a></div>
   </div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
   <div class="row">
