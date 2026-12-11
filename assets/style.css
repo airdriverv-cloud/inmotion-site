@@ -463,3 +463,36 @@
   footer .brand .logo{height:64px;opacity:.95}
   @media (max-width:900px){ .brand .logo{height:62px} .top .inner{padding:6px 0} }
   @media (max-width:560px){ .brand .logo{height:52px} .top .inner{padding:6px 0} }
+
+/* ---- направления тренеров: плашки и фильтр ---- */
+.coach{position:relative}
+.coach .ph .tags{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;line-height:1;
+  padding:6px 10px;border-radius:999px;color:#E8EDF2;background:rgba(8,13,20,.82);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(6px);white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.chip.roliki{color:#37E1EA;border-color:rgba(55,225,234,.55)}
+.chip.skejt{color:#FF8A57;border-color:rgba(255,107,44,.6)}
+.chip.samokat{color:#B6F25A;border-color:rgba(182,242,90,.55)}
+.chip.bmx{color:#C9A6FF;border-color:rgba(201,166,255,.6)}
+.chip.begovel{color:#FFD166;border-color:rgba(255,209,102,.6)}
+.chip.all{color:#C8D5E7}
+.coach.hide{display:none}
+
+.coach-filter-wrap{margin:26px 0 0}
+.coach-filter{display:flex;gap:8px;flex-wrap:wrap}
+.coach-filter button{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:14px;font-weight:700;color:#C8D5E7;
+  background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:999px;padding:9px 14px;cursor:pointer;transition:.15s}
+.coach-filter button span{font-size:12px;font-weight:800;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.coach-filter button:hover{color:#fff;border-color:var(--cyan)}
+.coach-filter button.on{background:var(--orange);border-color:var(--orange);color:#0B1220}
+.coach-filter button.on span{color:rgba(11,18,32,.62)}
+.coach-filter-hint{margin:10px 0 0;font-size:13.5px;color:var(--muted-2)}
+@media (max-width:900px){
+  .coach-filter-wrap{margin-top:20px}
+  .coach-filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .coach-filter::-webkit-scrollbar{display:none}
+  .coach-filter button{flex:0 0 auto}
+  .coach-filter-hint{font-size:12.5px}
+}
+@media (max-width:560px){ .chip{font-size:11px;padding:5px 8px} }

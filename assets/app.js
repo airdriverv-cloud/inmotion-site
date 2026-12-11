@@ -106,6 +106,7 @@
       var grid = document.getElementById("schedGrid");
       grid.dataset.filter = b.dataset.f;
       renderSched();
+
     });
   }
 
@@ -244,6 +245,24 @@
   calc();
   bindOpeners();
 
+  // фильтр тренеров по направлению
+  var cf = document.getElementById("coachFilter");
+  if (cf) {
+    var coachCards = document.querySelectorAll(".coach[data-dirs]");
+    cf.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-f]") : null;
+      if (!btn || !cf.contains(btn)) return;
+      [].forEach.call(cf.querySelectorAll("[data-f]"), function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+      var f = btn.getAttribute("data-f");
+      [].forEach.call(coachCards, function (c) {
+        var dirs = " " + c.getAttribute("data-dirs") + " ";
+        c.classList.toggle("hide", f !== "all" && dirs.indexOf(" " + f + " ") === -1);
+      });
+    });
+  }
+
   // мобильное меню
   var burger = document.getElementById("burger");
   var nav = document.querySelector(".nav");
@@ -253,4 +272,24 @@
       burger.classList.toggle("on");
     });
   }
+  // подтягиваем расписание из админки (site/assets/schedule.json), если оно там есть
+  (function loadLiveSchedule() {
+    if (!window.fetch) return;
+    fetch("assets/schedule.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.days || !d.days.length) return;
+        SCHEDULE = d.days.map(function (day) {
+          return {
+            d: day.day,
+            s: (day.slots || []).map(function (x) {
+              var note = [x.age, x.level, x.coach].filter(Boolean).join(" \u00b7 ");
+              return { t: x.time, dir: x.dir, note: note, left: x.left };
+            })
+          };
+        });
+        renderSched();
+      })
+      .catch(function () {});
+  })();
 })();
