@@ -222,6 +222,23 @@
     if (href === path || (path === "index.html" && href === "index.html")) a.classList.add("active");
   });
 
+
+  // инлайновая форма записи (первый экран, страница пробного)
+  [].forEach.call(document.querySelectorAll("form.bookcard"), function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = f.querySelector('[name="name"]');
+      var phone = f.querySelector('[name="phone"]');
+      var agree = f.querySelector('[name="agree"]');
+      if (!name.value.trim()) { name.focus(); return; }
+      if (phone.value.replace(/\D/g, "").length < 10) { phone.focus(); return; }
+      if (!agree.checked) { agree.focus(); return; }
+      var ok = f.querySelector(".bc-ok");
+      if (ok) { ok.hidden = false; }
+      f.reset();
+    });
+  });
+
   renderSched();
   if (document.getElementById("priceGrid")) renderPrices("group");
   calc();
