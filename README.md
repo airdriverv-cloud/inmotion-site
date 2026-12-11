@@ -1,7 +1,7 @@
 # InMotion — демонстрационный сайт
 
 Статический макет сайта школы InMotion (ролики, скейт, самокат, BMX, беговел; Санкт-Петербург).
-19 страниц: направления, расписание, цены, тренеры, лагерь, мероприятия, документы, 404.
+58 страниц: направления и 10 SEO-лендингов, 29 страниц тренеров, расписание, цены, лагерь, мероприятия, документы, 404.
 
 ## Важно
 - Это **демонстрационный макет**, а не действующий сайт школы. Формы ничего не отправляют.
@@ -12,4 +12,5 @@
 ## Структура
 `index.html` — главная, `napravleniya.html` + 5 страниц направлений, `raspisanie.html`, `ceny.html`,
 `trenery.html`, `lager.html`, `meropriyatiya.html`, `o-shkole.html`, `kontakty.html`,
-`privacy.html`, `soglasie.html`, `rules.html`, `karta-sajta.html`, `404.html`, `assets/`, `img/`.
+`privacy.html`, `soglasie.html`, `rules.html`, `karta-sajta.html`, `404.html`,
+29 × `trener-*.html`, 10 SEO-лендингов, `assets/`, `img/`.
